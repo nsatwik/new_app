@@ -1,12 +1,7 @@
-FROM maven:3.9.9-eclipse-temurin-17 AS build
-WORKDIR /workspace
-COPY pom.xml .
-COPY src ./src
-RUN mvn -B package
-
-FROM eclipse-temurin:17-jre-jammy
-WORKDIR /app
-COPY --from=build --chown=10001:10001 /workspace/target/task-api.jar app.jar
+FROM tomcat:10.1-jre17-temurin
+RUN rm -rf /usr/local/tomcat/webapps/* \
+    && chown -R 10001:0 /usr/local/tomcat
+COPY --chown=10001:0 target/task-api.war /usr/local/tomcat/webapps/ROOT.war
 USER 10001
 EXPOSE 8080
-ENTRYPOINT ["java", "-XX:MaxRAMPercentage=75.0", "-jar", "/app/app.jar"]
+CMD ["catalina.sh", "run"]
