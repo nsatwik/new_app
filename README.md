@@ -43,31 +43,37 @@ mvn package
 
 ## Build and test with Docker
 
-Build and start the container:
+Make sure Docker Desktop is installed and running. From this project folder, build the image:
 
 ```powershell
-docker compose up --build -d
+docker build -t task-api:local .
 ```
 
-Check the health endpoint and create a task:
+Start the container:
+
+```powershell
+docker run --rm -d --name task-api -p 8080:8080 task-api:local
+```
+
+Wait a few seconds for Spring Boot to start, then check its health and create a task:
 
 ```powershell
 Invoke-RestMethod http://localhost:8080/actuator/health
 Invoke-RestMethod -Method Post -Uri http://localhost:8080/api/tasks `
   -ContentType "application/json" -Body '{"title":"Test in Docker"}'
+Invoke-RestMethod http://localhost:8080/api/tasks
 ```
 
-Stop the container:
+Stop the container when you're finished:
 
 ```powershell
-docker compose down
+docker stop task-api
 ```
 
-You can also build and run the image directly:
+If the health check fails, view the container logs with:
 
 ```powershell
-docker build -t task-api:local .
-docker run --rm -p 8080:8080 task-api:local
+docker logs task-api
 ```
 
 The image uses a Java 17 runtime and runs as a non-root user. The application handles termination with graceful shutdown.
