@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Task API</title>
+    <style>
+        body {
+            max-width: 720px;
+            margin: 4rem auto;
+            padding: 0 1.25rem;
+            color: #1f2937;
+            font: 1rem/1.6 system-ui, sans-serif;
+        }
+
+        h1 {
+            margin-bottom: 0.25rem;
+        }
+
+        a {
+            color: #075985;
+        }
+
+        li {
+            margin: 0.5rem 0;
+        }
+
+        code {
+            background: #f3f4f6;
+            padding: 0.15rem 0.35rem;
+        }
+    </style>
+</head>
+<body>
+<main>
+    <h1>Task API is running</h1>
+    <p>This service is ready. Use the API endpoints below to manage tasks.</p>
+    <ul>
+        <li><a href="api/tasks">List tasks</a> (<code>GET /api/tasks</code>)</li>
+        <li><a href="actuator/health">Check service health</a> (<code>GET /actuator/health</code>)</li>
+    </ul>
+    <p>Create a task by sending a <code>POST</code> request to <code>/api/tasks</code> with JSON such as <code>{"title":"My first task"}</code>.</p>
+</main>
+</body>
+</html>

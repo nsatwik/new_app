@@ -23,11 +23,13 @@ Copy-Item .\target\task-api.war C:\path\to\apache-tomcat-10.1\webapps\ROOT.war
 ```
 
 Replace `C:\path\to\apache-tomcat-10.1` with your Tomcat installation folder, then start Tomcat using its `bin\startup.bat`. The API is available at `http://localhost:8080`.
+Open `http://localhost:8080/` for the welcome page, or use the API endpoints below.
 
 ## API
 
 | Method | Path | Description |
 | --- | --- | --- |
+| `GET` | `/` | Welcome page |
 | `GET` | `/api/tasks` | List tasks |
 | `GET` | `/api/tasks/{id}` | Get one task |
 | `POST` | `/api/tasks` | Create a task |
